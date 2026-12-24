@@ -196,6 +196,7 @@ document.querySelectorAll('.v').forEach(box => {
   if ('sound' in box.dataset) {
     const s = button('Sound on', `Turn sound on for ${name}`, () => {
       v.muted = !v.muted;
+      if (!v.muted) document.querySelectorAll('video').forEach(o => { if (o !== v) o.muted = true; });
       if (!v.muted) { v.currentTime = 0; play(); }
     });
     v.addEventListener('volumechange', () => {

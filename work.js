@@ -55,8 +55,9 @@ const WORK = [
     from: 'Fan edit. Footage from @marlon3lg’s videos.',
     file: 'one-car',
     shape: '16/9',
+    sound: true,
     link: 'https://www.tiktok.com/@_cree.24x/video/7722561683486461197',
-    linkText: 'Watch with sound on TikTok',
+    linkText: 'Watch on TikTok',
   },
   {
     type: 'short',
@@ -67,8 +68,9 @@ const WORK = [
     from: 'Fan edit. Footage from Smallville and @marlon3lg’s stream.',
     file: 'true-owner',
     shape: '1/1',
+    sound: true,
     link: 'https://www.tiktok.com/@_cree.24x/video/7722098162231512350',
-    linkText: 'Watch with sound on TikTok',
+    linkText: 'Watch on TikTok',
   },
 ];
 
