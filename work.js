@@ -24,8 +24,8 @@ const WORK = [
   {
     type: 'long',
     title: 'CORE $50,000 WHITE ELEPHANT!',
-    skill: 'YouTube video',
-    did: 'I helped edit this video.',
+    skill: 'Cutting',
+    did: 'I helped edit this video. My part was cutting.',
     from: 'Published on Marlon’s YouTube channel, @Mar3LG.',
     youtube: 'ZhPgup-jwIs',
     opensYouTube: true,
