@@ -138,7 +138,7 @@ figure{margin:0}
   <p class="how soft">Send a link to your channel and what you need edited.</p>
   <div class="mail"><a href="mailto:creerose29@gmail.com?subject=Video%20editing">creerose29@gmail.com</a><button class="btn two" type="button" id="copy">Copy email</button></div>
   <div class="social"><a href="https://www.instagram.com/_cree.24x/">Instagram @_cree.24x</a><a href="https://www.tiktok.com/@_cree.24x">TikTok @_cree.24x</a></div>
-  <small>The edits shown are fan edits. The original footage belongs to its owners, and the people shown did not hire or endorse me.</small>
+  <small>The short edits are fan edits. Their original footage belongs to its owners, and the people shown did not hire me for them or endorse me.</small>
 </div></footer>
 
 <script src="work.js"></script>
@@ -148,7 +148,7 @@ const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const media = w => w.youtube
-  ? `<div class="v" style="aspect-ratio:${w.shape}" data-name="${w.title}" data-yt="${w.youtube}"><img src="work/${w.file}.jpg" alt="" loading="lazy"></div>`
+  ? `<div class="v" style="aspect-ratio:${w.shape}" data-name="${w.title}" data-yt="${w.youtube}"${w.opensYouTube ? ' data-out' : ''}><img src="${w.file ? `work/${w.file}.jpg` : `https://i.ytimg.com/vi/${w.youtube}/hqdefault.jpg`}" alt="" loading="lazy"></div>`
   : `<div class="v" style="aspect-ratio:${w.shape}" data-name="${w.title}"${w.sound ? ' data-sound' : ''}><video src="work/${w.file}.mp4" poster="work/${w.file}.jpg" muted loop playsinline preload="none"></video></div>`;
 
 const piece = w => `<article class="piece${w.shape === '9/16' ? ' tall' : ''}">${media(w)}<div>
@@ -178,6 +178,7 @@ document.querySelectorAll('.v').forEach(box => {
 
   if (box.dataset.yt) {
     ctl.append(button('Play', `Play ${name}`, () => {
+      if ('out' in box.dataset) { location.href = `https://www.youtube.com/watch?v=${box.dataset.yt}`; return; }
       box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&playsinline=1" title="${name}" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     }));
     return;

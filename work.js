@@ -12,7 +12,8 @@
    shape   "16/9" wide, "9/16" tall, "4/3" or "1/1"
    sound   true only if the file has sound people should hear
    youtube use this instead of file for a YouTube video: the code after watch?v=
-           (put a cover .jpg in the "work" folder and name it with file)
+           (YouTube's own cover is used unless you also name one with file)
+   opensYouTube  true if YouTube won't let it play on other sites (age-restricted)
    link    where to watch it. linkText is the words on that link.
 
    Keep each .mp4 under about 6 MB. Put long videos on YouTube. */
@@ -20,6 +21,18 @@
 const VIEWS_CHECKED = 'December 24, 2026';
 
 const WORK = [
+  {
+    type: 'long',
+    title: 'CORE $50,000 WHITE ELEPHANT!',
+    skill: 'YouTube video',
+    did: 'I helped edit this video.',
+    from: 'Published on Marlon’s YouTube channel, @Mar3LG.',
+    youtube: 'ZhPgup-jwIs',
+    opensYouTube: true,
+    shape: '16/9',
+    link: 'https://www.youtube.com/watch?v=ZhPgup-jwIs',
+    linkText: 'Watch on YouTube',
+  },
   {
     type: 'short',
     title: 'then i go again',
