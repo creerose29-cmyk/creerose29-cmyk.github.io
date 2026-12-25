@@ -23,14 +23,14 @@ const VIEWS_CHECKED = 'December 24, 2026';
 const WORK = [
   {
     type: 'long',
-    title: 'CORE $50,000 WHITE ELEPHANT!',
-    skill: 'Cutting',
-    did: 'I helped edit this video. My part was cutting.',
+    title: 'CORE VS RUG CHRISTMAS CHALLENGE!',
+    skill: 'YouTube video',
+    did: 'I helped edit this video.',
     from: 'Published on Marlon’s YouTube channel, @Mar3LG.',
-    youtube: 'ZhPgup-jwIs',
+    youtube: 'ycpsyAj2K7I',
     opensYouTube: true,
     shape: '16/9',
-    link: 'https://www.youtube.com/watch?v=ZhPgup-jwIs',
+    link: 'https://www.youtube.com/watch?v=ycpsyAj2K7I',
     linkText: 'Watch on YouTube',
   },
   {
