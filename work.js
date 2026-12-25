@@ -24,8 +24,8 @@ const WORK = [
   {
     type: 'long',
     title: 'CORE PLAYS FAMILY FEUD!',
-    skill: 'CORE, YouTube',
-    did: 'I helped edit this video.',
+    skill: 'Cuts and color grading',
+    did: 'I helped edit this video. My part was cuts and color grading.',
     from: 'Published on Marlon’s YouTube channel, @Mar3LG.',
     youtube: 'XtRpqBRsGRM',
     shape: '16/9',
@@ -35,8 +35,8 @@ const WORK = [
   {
     type: 'long',
     title: 'I Got MVP In CORE Basketball Championship!',
-    skill: 'CORE, YouTube',
-    did: 'I helped edit this video.',
+    skill: 'Cuts and color grading',
+    did: 'I helped edit this video. My part was cuts and color grading.',
     from: 'Published on Marlon’s YouTube channel, @Mar3LG.',
     youtube: 'ZGOiZnES22Q',
     shape: '16/9',
@@ -46,8 +46,8 @@ const WORK = [
   {
     type: 'long',
     title: 'I Flew A Real Plane With CORE..',
-    skill: 'CORE, YouTube',
-    did: 'I helped edit this video.',
+    skill: 'Cuts and color grading',
+    did: 'I helped edit this video. My part was cuts and color grading.',
     from: 'Published on Marlon’s YouTube channel, @Mar3LG.',
     youtube: 'fzGzqIr36R8',
     shape: '16/9',
