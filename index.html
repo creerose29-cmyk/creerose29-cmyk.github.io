@@ -186,7 +186,6 @@ figure{margin:0}
 <script>
 {
 const $ = id => document.getElementById(id);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const media = w => w.youtube
   ? `<div class="v" style="aspect-ratio:${w.shape}" data-name="${w.title}" data-yt="${w.youtube}"${w.opensYouTube ? ' data-out' : ''}><img src="${w.file ? `work/${w.file}.jpg` : `https://i.ytimg.com/vi/${w.youtube}/hqdefault.jpg`}" alt="" loading="lazy"></div>`
@@ -212,6 +211,42 @@ const button = (text, label, run) => {
 };
 
 
+// One video plays at a time: the one most on screen, with sound.
+// Browsers block sound until the visitor taps once, so until then it plays muted.
+const players = [];
+let active = null, wantSound = true, unlocked = false;
+
+const start = p => {
+  p.v.muted = !(wantSound && p.sound);
+  p.v.play().catch(e => {
+    if (e.name !== 'NotAllowedError' || p !== active) return;
+    p.v.muted = true;
+    p.v.play().catch(() => {});
+  });
+};
+
+const pick = () => {
+  const best = players.reduce((a, p) => p.ratio >= .35 && p.ratio > (a ? a.ratio : 0) ? p : a, null);
+  if (best === active || active?.held) return;
+  if (active) { active.v.pause(); active.v.muted = true; active.held = false; }
+  active = best;
+  if (active) start(active);
+};
+
+const unlock = () => {
+  if (unlocked) return;
+  unlocked = true;
+  players.forEach(p => {
+    if (!p.sound) return;
+    const idle = p !== active || p.held;
+    p.v.muted = !wantSound;
+    p.v.play().catch(() => {});
+    if (idle) { p.v.pause(); p.v.muted = true; }
+  });
+};
+for (const type of ['click', 'keydown'])
+  addEventListener(type, e => { if (!e.target.closest('.ctl')) unlock(); }, true);
+
 document.querySelectorAll('.v').forEach(box => {
   const name = box.dataset.name, ctl = document.createElement('div');
   ctl.className = 'ctl';
@@ -226,19 +261,28 @@ document.querySelectorAll('.v').forEach(box => {
   }
 
   const v = box.querySelector('video');
-  const p = { v, held: false };
+  const p = { v, sound: 'sound' in box.dataset, held: false, ratio: 0 };
+  players.push(p);
   v.muted = true;
-  const play = () => v.play().catch(() => {});
-  const toggle = button('Play', `Play ${name}`, () => { p.held = true; v.paused ? play() : v.pause(); });
+  const take = () => {
+    if (active && active !== p) { active.v.pause(); active.v.muted = true; }
+    active = p;
+  };
+  const toggle = button('Play', `Play ${name}`, () => {
+    unlock(); take();
+    p.held = !v.paused;
+    v.paused ? start(p) : v.pause();
+  });
   const show = () => { toggle.textContent = v.paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-label', `${toggle.textContent} ${name}`); };
   v.addEventListener('play', show);
   v.addEventListener('pause', show);
 
-  if ('sound' in box.dataset) {
+  if (p.sound) {
     const s = button('Sound on', `Turn sound on for ${name}`, () => {
-      v.muted = !v.muted;
-      if (!v.muted) document.querySelectorAll('video').forEach(o => { if (o !== v) o.muted = true; });
-      if (!v.muted) { v.currentTime = 0; play(); }
+      unlock(); take();
+      wantSound = v.muted;
+      p.held = false;
+      start(p);
     });
     v.addEventListener('volumechange', () => {
       s.textContent = v.muted ? 'Sound on' : 'Mute';
@@ -248,11 +292,11 @@ document.querySelectorAll('.v').forEach(box => {
   }
   ctl.append(toggle);
 
-
   new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) { v.pause(); v.muted = true; }
-    else if (!p.held && !calm) play();
-  }, { threshold: .35 }).observe(box);
+    p.ratio = e.isIntersecting ? e.intersectionRatio : 0;
+    if (p === active && p.ratio < .35) { v.pause(); v.muted = true; p.held = false; active = null; }
+    pick();
+  }, { threshold: [0, .35, .5, .65, .8, 1] }).observe(box);
 });
 
 $('copy').onclick = async e => {
