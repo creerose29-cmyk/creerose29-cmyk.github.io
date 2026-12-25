@@ -23,14 +23,13 @@ const VIEWS_CHECKED = 'December 24, 2026';
 const WORK = [
   {
     type: 'long',
-    title: 'CORE VS RUG CHRISTMAS CHALLENGE!',
+    title: 'CORE PLAYS FAMILY FEUD!',
     skill: 'YouTube video',
     did: 'I helped edit this video.',
     from: 'Published on Marlon’s YouTube channel, @Mar3LG.',
-    youtube: 'ycpsyAj2K7I',
-    opensYouTube: true,
+    youtube: 'XtRpqBRsGRM',
     shape: '16/9',
-    link: 'https://www.youtube.com/watch?v=ycpsyAj2K7I',
+    link: 'https://www.youtube.com/watch?v=XtRpqBRsGRM',
     linkText: 'Watch on YouTube',
   },
   {
