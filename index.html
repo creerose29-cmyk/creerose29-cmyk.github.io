@@ -125,7 +125,7 @@ figure{margin:0}
 
 <div class="in stats">
   <div><b>435K</b><span>views on my top edit</span></div>
-  <div><b>36.8K</b><span>views on holy lightning</span></div>
+  <div><b>3</b><span>CORE videos I helped edit</span></div>
   <div><b>2023</b><span>editing since</span></div>
 </div>
 
@@ -135,7 +135,7 @@ figure{margin:0}
   <h2>holy hair</h2>
   <p class="soft">A 9-second fan edit.</p>
   <div class="nums"><span>435K views</span><span>46.2K likes</span></div>
-  <p class="soft">Editing since 2023. Fan edits featuring Marlon (@marlon3lg).</p>
+  <p class="soft">Editing since 2023. Helped edit CORE videos on Marlon’s YouTube channel. Fan edits featuring Marlon (@marlon3lg).</p>
 </div></section>
 <section class="band" id="work"><div class="in">
   <div id="list"></div>
@@ -188,7 +188,7 @@ figure{margin:0}
 const $ = id => document.getElementById(id);
 
 const media = w => w.youtube
-  ? `<div class="v" style="aspect-ratio:${w.shape}" data-name="${w.title}" data-yt="${w.youtube}"${w.opensYouTube ? ' data-out' : ''}><img src="${w.file ? `work/${w.file}.jpg` : `https://i.ytimg.com/vi/${w.youtube}/hqdefault.jpg`}" alt="" loading="lazy"></div>`
+  ? `<div class="v" style="aspect-ratio:${w.shape}" data-name="${w.title}" data-yt="${w.youtube}"${w.opensYouTube ? ' data-out' : ''}><img src="${w.file ? `work/${w.file}.jpg` : `https://i.ytimg.com/vi/${w.youtube}/maxresdefault.jpg`}" alt="" loading="lazy"></div>`
   : `<div class="v" style="aspect-ratio:${w.shape}" data-name="${w.title}"${w.sound ? ' data-sound' : ''}><video src="work/${w.file}.mp4" poster="work/${w.file}.jpg" muted loop playsinline preload="none"></video></div>`;
 
 const piece = w => `<article class="piece${w.shape === '9/16' ? ' tall' : ''}">${media(w)}<div>
